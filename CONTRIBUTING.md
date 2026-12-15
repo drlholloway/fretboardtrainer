@@ -24,7 +24,7 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Development setup
 
-Requirements: Flutter stable 3.47 or newer. iOS needs Xcode; Android needs
+Requirements: Flutter stable 3.50 or newer. iOS needs Xcode; Android needs
 the SDK (platform 36) plus JDK 17 or newer.
 
 ```sh
