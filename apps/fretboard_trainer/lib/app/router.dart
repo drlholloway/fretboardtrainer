@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fretboard_theory/fretboard_theory.dart';
 import 'package:go_router/go_router.dart';
 
@@ -24,6 +24,12 @@ String? launchRoute() {
   }
 }
 
+/// The shell's pages have no Scaffold of their own, and the page transition
+/// paints an opaque background over the shell's. A transparent Material on
+/// each page keeps list tiles' ink and highlights above that background.
+Widget _page(Widget screen) =>
+    Material(type: MaterialType.transparency, child: screen);
+
 /// One router per app instance (a global would keep its location across
 /// widget tests).
 GoRouter createRouter() => GoRouter(
@@ -32,10 +38,13 @@ GoRouter createRouter() => GoRouter(
     ShellRoute(
       builder: (context, state, child) => AppShell(child: child),
       routes: [
-        GoRoute(path: '/learn', builder: (c, s) => const LearnScreen()),
-        GoRoute(path: '/drill', builder: (c, s) => const DrillScreen()),
-        GoRoute(path: '/stats', builder: (c, s) => const StatsScreen()),
-        GoRoute(path: '/settings', builder: (c, s) => const SettingsScreen()),
+        GoRoute(path: '/learn', builder: (c, s) => _page(const LearnScreen())),
+        GoRoute(path: '/drill', builder: (c, s) => _page(const DrillScreen())),
+        GoRoute(path: '/stats', builder: (c, s) => _page(const StatsScreen())),
+        GoRoute(
+          path: '/settings',
+          builder: (c, s) => _page(const SettingsScreen()),
+        ),
       ],
     ),
     // Full-screen flows sit outside the shell so the tab bar goes away.
