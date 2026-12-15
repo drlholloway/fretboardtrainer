@@ -112,7 +112,7 @@ docs/screenshots/            Rendered screens (`just screenshots`)
 
 ## Building
 
-Requirements: Flutter stable (3.47+). iOS needs Xcode; Android needs the SDK
+Requirements: Flutter stable (3.50+). iOS needs Xcode; Android needs the SDK
 and a JDK.
 
 ```sh
