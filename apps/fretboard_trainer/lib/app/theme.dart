@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Warm wood-and-brass palette; the fretboard painter reads these too.
 const seedColor = Color(0xFF8B4A1F);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fretboard_theory/fretboard_theory.dart';
 
 import '../app/theme.dart';
